@@ -1,0 +1,140 @@
+@baseUrl = http://localhost:3333
+@authToken = {{authenticate.response.body.accessToken}}
+@productId = {{list_products.response.body.products[0].id}}
+@orderId = {{create_order.response.body.id}}
+
+//Accounts
+
+# @name create_account
+POST {{baseUrl}}/account
+Content-Type: application/json
+
+{
+  "name": "teste",
+  "email": "teste@example.com",
+  "document": "111111111",
+  "password": "123456"
+}
+
+###
+
+# @name authenticate
+POST {{baseUrl}}/auth
+Content-Type: application/json
+
+{
+  "email": "teste@example.com",
+  "password": "123456"
+}
+
+###
+
+# @name get_account
+GET {{baseUrl}}/account
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name update_account
+PATCH  {{baseUrl}}/account
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "teste"
+}
+
+###
+
+//Products
+
+# @name create_product
+POST {{baseUrl}}/product
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "teste",
+  "price": 110.99,
+  "stock": 10
+}
+
+###
+
+# @name update_product
+PATCH  {{baseUrl}}/product/{{productId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "teste updated"
+}
+
+###
+
+# @name list_featured_products
+GET  {{baseUrl}}/featured-products
+Content-Type: application/json
+
+###
+
+# @name list_products
+GET  {{baseUrl}}/product
+Content-Type: application/json
+
+###
+
+# @name get_product
+GET  {{baseUrl}}/product/{{productId}}
+Content-Type: application/json
+
+###
+
+//Order
+
+# @name create_order
+POST {{baseUrl}}/order
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+[
+  {
+    "productId": "b564ec6c-bf9a-4035-ac43-96e077a7d912",
+    "quantity": 1
+  },
+  {
+    "productId": "81481b8e-2f91-4910-a7f3-470031545e79",
+    "quantity": 2
+  }
+]
+
+###
+
+# @name update_product
+PATCH  {{baseUrl}}/order/{{orderId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+[
+  {
+    "productId": "698369a4-94d0-4a78-89a7-702a7e0a136b",
+    "quantity": 1
+  }
+]
+
+###
+
+# @name list_orders
+GET  {{baseUrl}}/order
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+###
+
+# @name get_order
+GET  {{baseUrl}}/order/{{orderId}}
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+###

@@ -1,0 +1,17 @@
+import { Header } from "@/components/header";
+import { CartProvider } from "@/context/cart-context";
+import { OrderProvider } from "@/context/order-context";
+import { ReactNode } from "react";
+
+export default function StoreLayout({ children }: { children: ReactNode }) {
+  return (
+    <OrderProvider>
+      <CartProvider>
+        <div className="mx-auto grid min-h-screen w-full max-w-[1680px] grid-rows-[min-content_max-content] gap-5 p-8">
+          <Header />
+          {children}
+        </div>
+      </CartProvider>
+    </OrderProvider>
+  );
+}
